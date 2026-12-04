@@ -47,6 +47,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `exclude` | None | Skip these test cases. |
 | `ai_self_heal` | `false` | Lets an LLM try to recover when an element can't be found. See [ai_self_heal](#ai-self-heal). |
 | `strict_element_match` | `false` | Turns off fuzzy and partial text matching. See [strict_element_match](#strict-element-match). |
+| `next_locator_while_waiting` | `true` | On the web, stops waiting for an out-of-date value of an element once a later value of it is on the screen. See [next_locator_while_waiting](#next-locator-while-waiting). |
 | `popup_rules` | None | Rules for popups that block a step. See [popup_rules](#popup-rules). |
 | `permissions` | None | Android app permissions to grant or deny before the app opens. See [permissions](#permissions). |
 | `save_captures` | `true` | Whether Optics writes screenshots of steps and captures. See [save_captures](#save-captures). |
@@ -687,6 +688,16 @@ strict_element_match: true
 ```
 
 By default the page-source element sources (`appium_page_source`, `selenium_page_source`, `playwright_page_source`) accept close or partial text matches, so `Sign in` can match `Sign in with email`. OCR also finds text inside a longer word, so `Pay` can match `Payment`. Set `strict_element_match: true` to accept only exact matches, and complete words for OCR. See [How OCR matches text](/docs/elements/text-and-images#how-ocr-matches-text). Turn it on when similar labels make tests press the wrong element.
+
+## next_locator_while_waiting
+
+```yaml
+next_locator_while_waiting: false
+```
+
+With Playwright and Selenium, Optics waits up to `element_timeout_ms` for a value of an element to show before it tries the next value. When the first value is out of date and a later value is already on the screen, that wait would be spent for nothing. So by default, after one second, Optics checks whether a later value of the same element is on the screen, and if one is, moves on to it. A value that is on the screen still wins over the values after it.
+
+Set `next_locator_while_waiting: false` to wait out each value in order, for example when an earlier value can take longer than a second to show and a later one matches something else on the screen meanwhile. `optics serve` and `optics mcp` take it per session.
 
 ## popup_rules
 

@@ -23,7 +23,7 @@ sign_in,Sign in
 sign_in,sign_in.png
 ```
 
-On the web, Optics waits up to `element_timeout_ms` for a value to show. If the first value is out of date and a later one is already on the screen, Optics moves on to it after one second instead of waiting out the timeout. See [next_locator_while_waiting](/docs/reference/config#next-locator-while-waiting).
+On the web, Optics waits up to `element_timeout_ms` for a value to show. By default, if the first value is out of date and a later one is already on the screen, Optics moves on to it after one second instead of waiting out the timeout. To wait out each value in order, set [next_locator_while_waiting](/docs/reference/config#next-locator-while-waiting) to `false`.
 
 ### 2. Each way to find that kind of value
 

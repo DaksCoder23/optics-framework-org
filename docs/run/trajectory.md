@@ -73,7 +73,9 @@ A step with a screenshot refers to it by a path relative to `trajectory.json`:
 ```json
 {
   "step_id": 2,
+  "timestamp": "2026-12-04T10:12:05.120Z",
   "source": "agent",
+  "message": "",
   "extra": {"origin": "typed", "ok": true},
   "tool_calls": [{"tool_call_id": "call_2", "function_name": "enter_text",
                   "arguments": {"element": "${email_field}", "text": "ava@example.com"}}],
@@ -92,7 +94,7 @@ A step with a screenshot refers to it by a path relative to `trajectory.json`:
 - A self-heal screenshot is the one Optics already sent to your model.
 
 :::warning
-A value that Optics does not know is secret is written as it is. Mark it with `@:` or keep it in a secret element before you share a trajectory.
+A value that Optics does not know is secret is written as it is, and so is a secret shorter than 4 characters, as in the logs. Mark it with `@:` or keep it in a secret element before you share a trajectory.
 :::
 
 ## Check a file
